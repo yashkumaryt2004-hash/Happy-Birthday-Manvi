@@ -228,7 +228,7 @@
     </style>
 </head>
 <body class="bg-pattern selection:bg-pink-200 selection:text-pink-900">
-
+<audio id="bgMusic" src="tu hi yaar mera _Ringtone.mp3" loop preload="auto"></audio>
     <!-- Floating Sound & Balloon Spawn Controls (Top Bar) -->
     <header id="top-controls" class="fixed top-4 right-4 z-50 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-500">
         <button id="spawn-balloons-btn" aria-label="Release more balloons"
@@ -716,6 +716,7 @@
 
                 initAudio();
                 playChimeSound();
+                document.getElementById('bgMusic').play();
                 giftBox.classList.add('gift-opened');
                 openGiftBtn.textContent = 'Yay!! Opening... 🎉';
 
@@ -732,7 +733,7 @@
 
                     // Launch initial wave of playful balloons & start melody
                     spawnBalloonWave(7);
-                    playHappyBirthdayMelody();
+                   // playHappyBirthdayMelody();
                 }, 750);
             }
 
