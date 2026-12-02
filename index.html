@@ -228,7 +228,7 @@
     </style>
 </head>
 <body class="bg-pattern selection:bg-pink-200 selection:text-pink-900">
-<audio id="bgMusic" src="tu hi yaar mera _Ringtone.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" src="Ek tu hi yaar mera _Ringtone.mp3" loop preload="auto"></audio
     <!-- Floating Sound & Balloon Spawn Controls (Top Bar) -->
     <header id="top-controls" class="fixed top-4 right-4 z-50 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-500">
         <button id="spawn-balloons-btn" aria-label="Release more balloons"
@@ -673,12 +673,18 @@
             }
 
             musicToggleBtn.addEventListener('click', () => {
-                if (isPlayingSong) {
-                    stopHappyBirthdayMelody();
-                } else {
-                    playHappyBirthdayMelody();
-                }
-            });
+  const bgMusic = document.getElementById('bgMusic');
+  if (bgMusic.paused) {
+    bgMusic.play();
+    musicIcon.textContent = '⏸';
+    musicLabel.textContent = 'Pause Song';
+  } else {
+    bgMusic.pause();
+    musicIcon.textContent = '🎵';
+    musicLabel.textContent = 'Play Song';
+  }
+});
+            
 
             /* -----------------------------------------------------------------
                2. CONFETTI HELPERS
